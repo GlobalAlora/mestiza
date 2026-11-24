@@ -126,6 +126,65 @@ export async function getFeaturedProducts(limit = 3): Promise<ProductCard[]> {
   return (data ?? []).map(normalizeProduct);
 }
 
+const WINE_SLUG_PATTERNS = ['vino%', 'espumante%', 'caja%'];
+
+async function getWineCategoryIds(supabase: Awaited<ReturnType<typeof createClient>>) {
+  const { data } = await supabase.from('categories').select('id, slug');
+  if (!data) return { wine: [] as string[], regional: [] as string[] };
+  const wine = data
+    .filter((c) =>
+      WINE_SLUG_PATTERNS.some((p) => {
+        const prefix = p.replace('%', '');
+        return c.slug.startsWith(prefix);
+      }),
+    )
+    .map((c) => c.id);
+  const regional = data
+    .filter(
+      (c) =>
+        !WINE_SLUG_PATTERNS.some((p) => {
+          const prefix = p.replace('%', '');
+          return c.slug.startsWith(prefix);
+        }),
+    )
+    .map((c) => c.id);
+  return { wine, regional };
+}
+
+export async function getFeaturedWines(limit = 3): Promise<ProductCard[]> {
+  const supabase = await createClient();
+  const { wine } = await getWineCategoryIds(supabase);
+  if (wine.length === 0) return getFeaturedProducts(limit);
+
+  const { data, error } = await supabase
+    .from('products')
+    .select(PRODUCT_SELECT)
+    .eq('status', 'published')
+    .in('category_id', wine)
+    .order('created_at', { ascending: false })
+    .limit(limit);
+
+  if (error) throw new Error(`getFeaturedWines: ${error.message}`);
+  return (data ?? []).map(normalizeProduct);
+}
+
+export async function getFeaturedRegionales(limit = 3): Promise<ProductCard[]> {
+  const supabase = await createClient();
+  const { regional } = await getWineCategoryIds(supabase);
+  if (regional.length === 0) return [];
+
+  const { data, error } = await supabase
+    .from('products')
+    .select(PRODUCT_SELECT)
+    .eq('status', 'published')
+    .in('category_id', regional)
+    .order('created_at', { ascending: false })
+    .limit(limit);
+
+  if (error) throw new Error(`getFeaturedRegionales: ${error.message}`);
+  return (data ?? []).map(normalizeProduct);
+}
+
 // Pure helpers (re-exported from utils so callers that import from here still work)
 export { getMinPrice, isInStock } from '../utils/product-helpers';
 

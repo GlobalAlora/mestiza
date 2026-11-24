@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Script from 'next/script';
 import { siteConfig } from '@/config/site';
 import { buildMetadata, websiteJsonLd, organizationJsonLd } from '@/lib/seo';
-import { getFeaturedProducts } from '@/features/catalog/queries/get-products';
+import { getFeaturedWines, getFeaturedRegionales } from '@/features/catalog/queries/get-products';
 import { ProductCard } from '@/features/catalog/components/product-card';
 import { Reveal } from '@/components/ui/reveal';
 import { getContentMap, c } from '@/lib/content';
@@ -23,7 +23,11 @@ const PLACEHOLDER_IMAGE =
   'https://images.pexels.com/photos/31025244/pexels-photo-31025244/free-photo-of-vast-vineyard-landscape-in-tunuyan-mendoza.jpeg?auto=compress&cs=tinysrgb&w=1920&q=80';
 
 export default async function HomePage() {
-  const [products, content] = await Promise.all([getFeaturedProducts(3), getContentMap()]);
+  const [wines, regionales, content] = await Promise.all([
+    getFeaturedWines(3),
+    getFeaturedRegionales(3),
+    getContentMap(),
+  ]);
 
   const award = c(content, 'general.award', siteConfig.brand.award);
   const obraBodyDefault = `Ganadora del ${award}. Flamenco, música árabe, folclore y tango fundidos en una propuesta única que da vida a esta colección de vinos de altura de Calingasta, San Juan.`;
@@ -98,7 +102,7 @@ export default async function HomePage() {
           </h1>
 
           <p
-            className={`animate-hero-in mt-7 max-w-xs text-base leading-relaxed font-light tracking-wide [animation-delay:0.9s] md:max-w-sm md:text-lg ${
+            className={`animate-hero-in mx-auto mt-7 max-w-xs text-center text-base leading-relaxed font-light tracking-wide [animation-delay:0.9s] md:max-w-sm md:text-lg ${
               hasHeroVideo ? 'text-white/65' : 'text-muted'
             }`}
           >
@@ -117,11 +121,10 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Productos destacados */}
-      {products.length > 0 && (
+      {/* Vinos destacados */}
+      {wines.length > 0 && (
         <section className="border-border border-t px-4 py-20" aria-labelledby="featured-heading">
           <div className="mx-auto max-w-6xl">
-            {/* Editorial header — title left, CTA right */}
             <div className="border-border mb-12 flex items-end justify-between border-b pb-6">
               <div>
                 <p className="text-muted font-serif text-sm italic">
@@ -135,15 +138,15 @@ export default async function HomePage() {
                 </h2>
               </div>
               <Link
-                href="/tienda"
+                href="/tienda?categoria=vinos"
                 className="text-primary mb-1 hidden text-sm font-medium underline underline-offset-4 transition-opacity hover:opacity-70 md:block"
               >
-                {c(content, 'home.featured_all_cta', 'Ver toda la tienda')}
+                {c(content, 'home.featured_all_cta', 'Ver todos los vinos')}
               </Link>
             </div>
 
             <div className="flex flex-wrap justify-center gap-8">
-              {products.map((p) => (
+              {wines.map((p) => (
                 <div
                   key={p.id}
                   className="w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.35rem)]"
@@ -153,13 +156,59 @@ export default async function HomePage() {
               ))}
             </div>
 
-            {/* Mobile-only CTA */}
+            <div className="mt-12 text-center md:hidden">
+              <Link
+                href="/tienda?categoria=vinos"
+                className="text-primary text-sm font-medium underline underline-offset-4 transition-opacity hover:opacity-70"
+              >
+                {c(content, 'home.featured_all_cta', 'Ver todos los vinos')}
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Productos de la región — sección opcional */}
+      {regionales.length > 0 && (
+        <section className="border-border border-t px-4 py-20" aria-labelledby="regional-heading">
+          <div className="mx-auto max-w-6xl">
+            <div className="border-border mb-12 flex items-end justify-between border-b pb-6">
+              <div>
+                <p className="text-muted font-serif text-sm italic">
+                  {c(content, 'home.regional_label', 'De nuestra región')}
+                </p>
+                <h2
+                  id="regional-heading"
+                  className="text-primary mt-1 font-serif text-3xl md:text-4xl"
+                >
+                  {c(content, 'home.regional_title', 'Productos de Calingasta')}
+                </h2>
+              </div>
+              <Link
+                href="/tienda"
+                className="text-primary mb-1 hidden text-sm font-medium underline underline-offset-4 transition-opacity hover:opacity-70 md:block"
+              >
+                {c(content, 'home.regional_all_cta', 'Ver toda la tienda')}
+              </Link>
+            </div>
+
+            <div className="flex flex-wrap justify-center gap-8">
+              {regionales.map((p) => (
+                <div
+                  key={p.id}
+                  className="w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.35rem)]"
+                >
+                  <ProductCard product={p} />
+                </div>
+              ))}
+            </div>
+
             <div className="mt-12 text-center md:hidden">
               <Link
                 href="/tienda"
                 className="text-primary text-sm font-medium underline underline-offset-4 transition-opacity hover:opacity-70"
               >
-                {c(content, 'home.featured_all_cta', 'Ver toda la tienda')}
+                {c(content, 'home.regional_all_cta', 'Ver toda la tienda')}
               </Link>
             </div>
           </div>
