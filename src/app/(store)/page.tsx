@@ -82,7 +82,7 @@ export default async function HomePage() {
           {/* Typographic hero — "Soy" whispers, "Mestiza" fills the frame */}
           <h1 id="hero-heading" className="font-serif leading-none">
             <span
-              className={`animate-hero-soy block text-[1.6rem] font-light tracking-[0.05em] [animation-delay:0.25s] md:text-[2.5rem] ${
+              className={`animate-hero-soy block text-[1.6rem] font-light tracking-[0.05em] italic [animation-delay:0.25s] md:text-[2.5rem] ${
                 hasHeroVideo ? 'text-white/60' : 'text-primary/55'
               }`}
             >
