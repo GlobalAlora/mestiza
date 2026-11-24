@@ -3,6 +3,7 @@ import crypto from 'crypto';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { env } from '@/lib/env';
 import type { Json } from '@/lib/supabase/types';
+import { sendPaymentApprovedEmail } from '@/lib/email';
 
 // Mercado Pago sends: x-signature header
 // Format: "ts=<timestamp>,v1=<hmac_sha256>"
@@ -124,12 +125,23 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     { onConflict: 'provider_payment_id' },
   );
 
-  // Update order status on approval
+  // Update order status on approval and notify customer
   if (paymentStatus === 'approved') {
-    await db
+    const { data: order } = await db
       .from('orders')
       .update({ status: 'confirmed', mp_payment_id: String(payment.id) })
-      .eq('id', orderId);
+      .eq('id', orderId)
+      .select('order_number, first_name, email, total_cents')
+      .single();
+
+    if (order) {
+      await sendPaymentApprovedEmail({
+        orderNumber: order.order_number ?? orderId.slice(0, 8).toUpperCase(),
+        firstName: order.first_name,
+        email: order.email,
+        totalCents: order.total_cents,
+      });
+    }
   }
 
   return NextResponse.json({ ok: true });
