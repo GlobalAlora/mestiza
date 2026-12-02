@@ -77,7 +77,7 @@ export default async function HomePage() {
         <div className="relative z-10">
           <p
             className={`animate-hero-in mb-4 font-serif text-sm italic [animation-delay:0s] ${
-              hasHeroVideo ? 'text-white/55' : 'text-muted'
+              hasHeroVideo ? 'text-white/80' : 'text-muted'
             }`}
           >
             {c(content, 'general.origin', siteConfig.brand.origin)}
@@ -87,7 +87,7 @@ export default async function HomePage() {
           <h1 id="hero-heading" className="font-serif leading-none">
             <span
               className={`animate-hero-soy block text-[1.6rem] font-light tracking-[0.05em] italic [animation-delay:0.25s] md:text-[2.5rem] ${
-                hasHeroVideo ? 'text-white/60' : 'text-primary/55'
+                hasHeroVideo ? 'text-white/85' : 'text-primary/80'
               }`}
             >
               Soy
@@ -103,7 +103,7 @@ export default async function HomePage() {
 
           <p
             className={`animate-hero-in mx-auto mt-7 max-w-xs text-center text-base leading-relaxed font-light tracking-wide [animation-delay:0.9s] md:max-w-sm md:text-lg ${
-              hasHeroVideo ? 'text-white/65' : 'text-muted'
+              hasHeroVideo ? 'text-white/85' : 'text-muted'
             }`}
           >
             {c(content, 'home.hero_tagline', siteConfig.tagline)}
@@ -391,7 +391,10 @@ export default async function HomePage() {
       {/* Reconocimientos */}
       <section className="bg-primary px-4 py-24 text-center" aria-labelledby="prensa-heading">
         <Reveal className="mx-auto max-w-2xl">
-          <p id="prensa-heading" className="mb-14 font-serif text-sm text-white/50 italic">
+          <p
+            id="prensa-heading"
+            className="mb-14 font-serif text-sm tracking-widest text-white/70 uppercase"
+          >
             {c(content, 'home.prensa_label', 'Reconocimientos')}
           </p>
 
@@ -412,14 +415,14 @@ export default async function HomePage() {
               )}
               &rdquo;
             </p>
-            <footer className="mt-6 font-serif text-sm text-white/50 italic">
+            <footer className="mt-6 font-serif text-sm text-white/70 italic">
               — {c(content, 'home.quote1_source', 'Revista de Vinos Argentina')}
             </footer>
           </blockquote>
 
-          <div className="mx-auto my-12 w-8 border-t border-white/20" />
+          <div className="mx-auto my-12 w-8 border-t border-white/30" />
 
-          <div className="inline-block border border-white/25 px-8 py-3">
+          <div className="inline-block border border-white/40 px-8 py-3">
             <p className="font-serif text-sm text-white/80 italic">
               {c(content, 'home.award_badge', award)}
             </p>
@@ -432,7 +435,7 @@ export default async function HomePage() {
                 <p className="font-serif text-xl leading-relaxed text-white/90 italic md:text-2xl">
                   &ldquo;{quote2}&rdquo;
                 </p>
-                <footer className="mt-6 font-serif text-sm text-white/50 italic">
+                <footer className="mt-6 font-serif text-sm text-white/70 italic">
                   — {c(content, 'home.quote2_source', '')}
                 </footer>
               </blockquote>
