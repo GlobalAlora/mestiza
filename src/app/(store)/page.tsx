@@ -116,7 +116,7 @@ export default async function HomePage() {
                 : 'bg-primary text-surface'
             }`}
           >
-            {c(content, 'home.hero_cta', 'Explorar vinos')}
+            {c(content, 'home.hero_cta', 'Ir a la tienda')}
           </Link>
         </div>
       </section>

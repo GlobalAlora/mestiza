@@ -67,7 +67,7 @@ const SECTIONS: { title: string; description: string; fields: FieldDef[] }[] = [
         key: 'home.hero_cta',
         label: 'Botón principal',
         type: 'input',
-        placeholder: 'Explorar vinos',
+        placeholder: 'Ir a la tienda',
       },
       {
         key: 'home.featured_label',
@@ -189,9 +189,9 @@ const SECTIONS: { title: string; description: string; fields: FieldDef[] }[] = [
       },
       {
         key: 'historia.cta_tienda',
-        label: 'Botón "Conocé los vinos"',
+        label: 'Botón "Ver productos"',
         type: 'input',
-        placeholder: 'Conocé los vinos',
+        placeholder: 'Ver productos',
       },
       {
         key: 'historia.cta_contacto',
@@ -382,7 +382,7 @@ const SECTIONS: { title: string; description: string; fields: FieldDef[] }[] = [
         key: 'carrito.empty_body',
         label: 'Texto carrito vacío',
         type: 'input',
-        placeholder: 'Explorá nuestra selección de vinos y encontrá el tuyo.',
+        placeholder: 'Explorá nuestra selección de productos y encontrá tu favorito.',
       },
       {
         key: 'carrito.empty_cta',

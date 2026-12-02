@@ -54,7 +54,10 @@ export default function CartContent({ content }: Props) {
         <span className="text-primary/20 font-serif text-8xl select-none">SM</span>
         <h1 className="font-serif text-2xl">{t('carrito.empty_title', 'Tu carrito está vacío')}</h1>
         <p className="text-muted text-sm">
-          {t('carrito.empty_body', 'Explorá nuestra selección de vinos y encontrá el tuyo.')}
+          {t(
+            'carrito.empty_body',
+            'Explorá nuestra selección de productos y encontrá tu favorito.',
+          )}
         </p>
         <Link
           href="/tienda"

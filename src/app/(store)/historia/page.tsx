@@ -67,7 +67,7 @@ export default async function HistoriaPage() {
           href="/tienda"
           className="bg-primary text-surface inline-block px-8 py-3 text-xs font-semibold tracking-[0.2em] uppercase transition-opacity hover:opacity-85"
         >
-          {c(content, 'historia.cta_tienda', 'Conocé los vinos')}
+          {c(content, 'historia.cta_tienda', 'Ver productos')}
         </Link>
         <Link
           href="/contacto"

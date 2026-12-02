@@ -16,7 +16,8 @@ const PAGE_SIZE = 12;
 
 export const metadata: Metadata = buildMetadata({
   title: `Tienda | ${siteConfig.name}`,
-  description: 'Explorá nuestra colección de vinos de altura del Valle de Calingasta, San Juan.',
+  description:
+    'Explorá nuestra colección de vinos y productos regionales del Valle de Calingasta, San Juan.',
   path: '/tienda',
 });
 

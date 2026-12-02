@@ -14,7 +14,7 @@ export const esAR = {
   cart: {
     title: 'Carrito',
     empty: 'Tu carrito está vacío',
-    emptyDescription: 'Explorá nuestra tienda y encontrá tus vinos.',
+    emptyDescription: 'Explorá nuestra tienda y encontrá tu selección.',
     continueShopping: 'Ir a la tienda',
     items: (n: number) => (n === 1 ? '1 producto' : `${n} productos`),
     subtotal: 'Subtotal',
@@ -56,7 +56,7 @@ export const esAR = {
   },
   catalog: {
     title: 'Tienda',
-    allProducts: 'Todos los vinos',
+    allProducts: 'Todos los productos',
     noProducts: 'No hay productos disponibles en esta categoría.',
     viewDetails: 'Ver detalles',
     addToCart: 'Agregar al carrito',
