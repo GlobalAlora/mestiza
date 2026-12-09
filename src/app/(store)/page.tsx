@@ -28,6 +28,7 @@ export default async function HomePage() {
   const obraBodyDefault = `"Soy Mestiza" es una superproducción teatral y musical ideada y protagonizada por Mariana Clemensó. La obra entrelaza una potente narrativa teatral con una propuesta de fusión que integra el folclore y tango argentino, el flamenco y la música árabe. Con más de 20 artistas y músicos en vivo, es el fenómeno definitivo de la temporada teatral.`;
   const obraImageUrl = c(content, 'home.obra_image_url', '');
   const quote2 = c(content, 'home.quote2_text', '');
+  const videoUrl = c(content, 'home.video_url', '/videos/soy-mestiza-presentacion.mp4');
   const hasObraImage = obraImageUrl.startsWith('http');
 
   return (
@@ -364,8 +365,8 @@ export default async function HomePage() {
               />
             ) : (
               <Image
-                src="/images/mariana/premios-trofeos.png"
-                alt="Mariana Clemensó — Premios Carlos de Oro"
+                src="/images/mariana/mariana-amarilla.jpg"
+                alt="Mariana Clemensó — Soy Mestiza"
                 fill
                 className="object-cover object-top"
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -418,6 +419,31 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* Video de presentación */}
+      {videoUrl && (
+        <section className="border-border border-t bg-black" aria-label="Video de presentación">
+          <div className="mx-auto max-w-5xl px-4 py-16">
+            <Reveal className="mb-8 text-center">
+              <p className="font-serif text-sm text-white/60 italic">
+                {c(content, 'home.video_label', 'La experiencia')}
+              </p>
+              <h2 className="mt-2 font-serif text-3xl text-white md:text-4xl">
+                {c(content, 'home.video_title', 'Viví Soy Mestiza')}
+              </h2>
+            </Reveal>
+            <div className="relative overflow-hidden rounded-sm" style={{ paddingTop: '56.25%' }}>
+              <video
+                src={videoUrl}
+                controls
+                playsInline
+                className="absolute inset-0 h-full w-full object-cover"
+                poster="/images/mariana/mariana-amarilla.jpg"
+              />
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Mariana Clemensó — sección biográfica */}
       <section className="border-border border-t px-4 py-20" aria-labelledby="mariana-heading">
         <div className="mx-auto max-w-6xl">
@@ -451,8 +477,8 @@ export default async function HomePage() {
             <Reveal delay={120}>
               <div className="relative aspect-[3/4] overflow-hidden">
                 <Image
-                  src="/images/mariana/martin-fierro.png"
-                  alt="Mariana Clemensó en los Premios Martín Fierro Latino"
+                  src="/images/mariana/mariana-amarilla.jpg"
+                  alt="Mariana Clemensó — Soy Mestiza"
                   fill
                   className="object-cover object-top"
                   sizes="(max-width: 1024px) 100vw, 50vw"
