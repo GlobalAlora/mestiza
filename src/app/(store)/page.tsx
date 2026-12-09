@@ -376,45 +376,65 @@ export default async function HomePage() {
           </div>
 
           <div className="bg-primary/5 flex flex-col justify-center px-8 py-16 lg:px-16">
-            <Reveal className="max-w-lg">
-              <p className="text-muted mb-4 font-serif text-sm italic">
-                {c(content, 'home.obra_label', 'La obra')}
-              </p>
-              <h2
-                id="obra-heading"
-                className="text-primary font-serif text-4xl leading-tight md:text-5xl"
-              >
-                {c(content, 'home.obra_title', 'Soy Mestiza — Evolución')}
-              </h2>
-              <p className="text-muted mt-6 text-base leading-[1.85]">
-                {c(content, 'home.obra_body', obraBodyDefault)}
-              </p>
+            <div className="max-w-lg">
+              <Reveal>
+                <p className="text-muted mb-4 font-serif text-sm italic">
+                  {c(content, 'home.obra_label', 'La obra')}
+                </p>
+                <h2
+                  id="obra-heading"
+                  className="text-primary font-serif text-4xl leading-tight md:text-5xl"
+                >
+                  {c(content, 'home.obra_title', 'Soy Mestiza — Evolución')}
+                </h2>
+                <p className="text-muted mt-6 text-base leading-[1.85]">
+                  {c(content, 'home.obra_body', obraBodyDefault)}
+                </p>
+              </Reveal>
 
-              {/* Premios */}
-              <ul className="mt-6 space-y-1.5 text-sm">
-                {[
-                  c(content, 'home.obra_premio1', '🏆 Carlos de Oro 2026 — Villa Carlos Paz'),
-                  c(content, 'home.obra_premio2', '🥇 Mejor Show Musical 2025 y 2026'),
-                  c(content, 'home.obra_premio3', '⭐ Nominada al Martín Fierro Latino Miami 2026'),
-                  c(
-                    content,
-                    'home.obra_premio4',
-                    '📜 Interés Cultural — Legislatura de Córdoba y San Juan',
-                  ),
-                ].map((premio) => (
-                  <li key={premio} className="text-muted flex items-start gap-2">
-                    <span>{premio}</span>
-                  </li>
-                ))}
+              {/* Premios — numerados, tipografía jerarquizada */}
+              <ul className="divide-border/60 mt-8 divide-y">
+                {(
+                  [
+                    c(content, 'home.obra_premio1', 'Carlos de Oro 2026 — Villa Carlos Paz'),
+                    c(content, 'home.obra_premio2', 'Mejor Show Musical — 2025 y 2026'),
+                    c(content, 'home.obra_premio3', 'Martín Fierro Latino Miami — Nominación 2026'),
+                    c(content, 'home.obra_premio4', 'Interés Cultural — Córdoba y San Juan'),
+                  ] as string[]
+                ).map((raw, i) => {
+                  const dash = raw.indexOf(' — ');
+                  const title = dash > -1 ? raw.slice(0, dash) : raw;
+                  const detail = dash > -1 ? raw.slice(dash + 3) : '';
+                  return (
+                    <Reveal key={raw} delay={i * 90}>
+                      <li className="flex items-start gap-5 py-4 last:pb-0">
+                        <span className="text-primary/30 mt-0.5 shrink-0 font-serif text-[10px] tracking-[0.2em]">
+                          {String(i + 1).padStart(2, '0')}
+                        </span>
+                        <div>
+                          <p className="text-primary font-serif text-sm leading-snug font-semibold">
+                            {title}
+                          </p>
+                          {detail && <p className="text-muted mt-0.5 text-xs">{detail}</p>}
+                        </div>
+                      </li>
+                    </Reveal>
+                  );
+                })}
               </ul>
 
-              <Link
-                href="/historia"
-                className="text-primary mt-10 inline-block text-sm font-medium underline underline-offset-4 transition-opacity hover:opacity-70"
-              >
-                {c(content, 'home.obra_cta', 'Conocé la historia completa')}
-              </Link>
-            </Reveal>
+              <Reveal delay={400}>
+                <Link
+                  href="/historia"
+                  className="mt-10 inline-flex items-center gap-2 text-sm font-medium tracking-wide transition-opacity hover:opacity-70"
+                >
+                  <span className="bg-primary block h-px w-6 shrink-0" />
+                  <span className="text-primary">
+                    {c(content, 'home.obra_cta', 'Conocé la historia completa')}
+                  </span>
+                </Link>
+              </Reveal>
+            </div>
           </div>
         </div>
       </section>
