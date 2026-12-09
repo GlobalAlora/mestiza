@@ -91,11 +91,19 @@ export default async function HomePage() {
             )}
           </p>
 
-          {/* Badge de premios */}
-          <div className="animate-hero-in mb-10 self-start border border-white/30 px-4 py-2 [animation-delay:0.8s]">
-            <p className="font-serif text-xs text-white/80 italic">
-              {c(content, 'home.award_badge', `🏆 ${award}`)}
-            </p>
+          {/* Award — credencial con acento dorado */}
+          <div className="animate-hero-in mb-10 self-start [animation-delay:0.8s]">
+            <div className="border-l-2 border-amber-400/60 pl-4">
+              <p className="mb-1 text-[9px] font-medium tracking-[0.3em] text-amber-400/70 uppercase">
+                Premio
+              </p>
+              <p className="font-serif text-sm leading-tight font-semibold text-white">
+                {c(content, 'home.award_hero_title', 'Carlos de Oro 2026')}
+              </p>
+              <p className="mt-0.5 text-[10px] tracking-[0.15em] text-white/50 uppercase">
+                {c(content, 'home.award_hero_detail', 'Villa Carlos Paz')}
+              </p>
+            </div>
           </div>
 
           <div className="animate-hero-in flex flex-wrap gap-3 [animation-delay:1s]">
