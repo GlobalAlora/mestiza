@@ -61,9 +61,9 @@ export default async function HomePage() {
           />
         </div>
 
-        {/* Texto */}
-        <div className="bg-surface flex flex-col justify-center px-8 py-16 lg:px-16 xl:px-20">
-          <p className="animate-hero-in text-muted mb-5 font-serif text-sm italic [animation-delay:0s]">
+        {/* Texto — fondo oscuro teatral */}
+        <div className="bg-primary flex flex-col justify-center px-8 py-16 lg:px-16 xl:px-20">
+          <p className="animate-hero-in mb-5 font-serif text-sm text-white/60 italic [animation-delay:0s]">
             {c(content, 'home.hero_presenter', 'Mariana Clemensó presenta')}
           </p>
 
@@ -71,19 +71,19 @@ export default async function HomePage() {
             id="hero-heading"
             className="animate-hero-soy font-serif leading-none [animation-delay:0.2s]"
           >
-            <span className="text-primary/70 block text-[1.4rem] font-light tracking-[0.08em] italic md:text-[1.8rem]">
+            <span className="block text-[1.4rem] font-light tracking-[0.08em] text-white/60 italic md:text-[1.8rem]">
               Soy
             </span>
-            <span className="text-primary block text-[5rem] tracking-[-0.03em] md:text-[7rem] lg:text-[8rem]">
+            <span className="block text-[5rem] tracking-[-0.03em] text-white md:text-[7rem] lg:text-[8rem]">
               Mestiza
             </span>
           </h1>
 
-          <p className="animate-hero-in text-muted mt-1 mb-8 text-xs font-medium tracking-[0.35em] uppercase [animation-delay:0.4s]">
+          <p className="animate-hero-in mt-1 mb-8 text-xs font-medium tracking-[0.35em] text-white/50 uppercase [animation-delay:0.4s]">
             {c(content, 'home.hero_subtitle', 'Evolución')}
           </p>
 
-          <p className="animate-hero-in text-muted mb-8 max-w-md text-base leading-relaxed [animation-delay:0.6s]">
+          <p className="animate-hero-in mb-8 max-w-md text-base leading-relaxed text-white/70 [animation-delay:0.6s]">
             {c(
               content,
               'home.hero_tagline',
@@ -92,8 +92,8 @@ export default async function HomePage() {
           </p>
 
           {/* Badge de premios */}
-          <div className="animate-hero-in mb-10 self-start border border-current px-4 py-2 [animation-delay:0.8s]">
-            <p className="text-primary/80 font-serif text-xs italic">
+          <div className="animate-hero-in mb-10 self-start border border-white/30 px-4 py-2 [animation-delay:0.8s]">
+            <p className="font-serif text-xs text-white/80 italic">
               {c(content, 'home.award_badge', `🏆 ${award}`)}
             </p>
           </div>
@@ -101,13 +101,13 @@ export default async function HomePage() {
           <div className="animate-hero-in flex flex-wrap gap-3 [animation-delay:1s]">
             <Link
               href="/tienda"
-              className="bg-primary text-surface inline-block px-8 py-3 text-xs font-semibold tracking-[0.12em] uppercase transition-opacity hover:opacity-85"
+              className="text-primary inline-block bg-white px-8 py-3 text-xs font-semibold tracking-[0.12em] uppercase transition-opacity hover:opacity-85"
             >
               {c(content, 'home.hero_cta', 'Ver la tienda')}
             </Link>
             <Link
               href="/historia"
-              className="border-primary text-primary hover:bg-primary/5 inline-block border px-8 py-3 text-xs font-semibold tracking-[0.12em] uppercase transition-all"
+              className="inline-block border border-white/40 px-8 py-3 text-xs font-semibold tracking-[0.12em] text-white uppercase transition-all hover:bg-white/10"
             >
               {c(content, 'home.hero_obra_cta', 'La obra')}
             </Link>
@@ -419,26 +419,47 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Video de presentación */}
+      {/* Video de presentación — layout split con video portrait */}
       {videoUrl && (
-        <section className="border-border border-t bg-black" aria-label="Video de presentación">
-          <div className="mx-auto max-w-5xl px-4 py-16">
-            <Reveal className="mb-8 text-center">
-              <p className="font-serif text-sm text-white/60 italic">
+        <section className="border-border border-t bg-zinc-950" aria-label="Video de presentación">
+          <div className="mx-auto grid max-w-6xl grid-cols-1 items-center lg:grid-cols-2">
+            {/* Texto */}
+            <Reveal className="px-8 py-16 lg:px-16">
+              <p className="font-serif text-sm text-white/50 italic">
                 {c(content, 'home.video_label', 'La experiencia')}
               </p>
-              <h2 className="mt-2 font-serif text-3xl text-white md:text-4xl">
+              <h2 className="mt-3 font-serif text-4xl text-white md:text-5xl">
                 {c(content, 'home.video_title', 'Viví Soy Mestiza')}
               </h2>
+              <p className="mt-6 max-w-sm text-base leading-relaxed text-white/60">
+                {c(
+                  content,
+                  'home.video_body',
+                  'Una superproducción que hay que vivir. Más de 20 artistas en escena, música en vivo y una emoción que no se olvida.',
+                )}
+              </p>
+              <Link
+                href="/historia"
+                className="mt-8 inline-block border border-white/30 px-6 py-3 text-xs font-semibold tracking-[0.14em] text-white uppercase transition-all hover:bg-white/10"
+              >
+                {c(content, 'home.video_cta', 'Conocé la obra')}
+              </Link>
             </Reveal>
-            <div className="relative overflow-hidden rounded-sm" style={{ paddingTop: '56.25%' }}>
-              <video
-                src={videoUrl}
-                controls
-                playsInline
-                className="absolute inset-0 h-full w-full object-cover"
-                poster="/images/mariana/mariana-amarilla.jpg"
-              />
+
+            {/* Video portrait */}
+            <div className="flex justify-center px-8 py-10 lg:px-10 lg:py-12">
+              <div
+                className="relative w-full max-w-[280px] overflow-hidden"
+                style={{ aspectRatio: '9/16' }}
+              >
+                <video
+                  src={videoUrl}
+                  controls
+                  playsInline
+                  className="absolute inset-0 h-full w-full object-cover"
+                  poster="/images/mariana/afiche-obra.jpg"
+                />
+              </div>
             </div>
           </div>
         </section>
@@ -477,8 +498,8 @@ export default async function HomePage() {
             <Reveal delay={120}>
               <div className="relative aspect-[3/4] overflow-hidden">
                 <Image
-                  src="/images/mariana/mariana-amarilla.jpg"
-                  alt="Mariana Clemensó — Soy Mestiza"
+                  src="/images/mariana/martin-fierro.png"
+                  alt="Mariana Clemensó — Premios Martín Fierro Latino"
                   fill
                   className="object-cover object-top"
                   sizes="(max-width: 1024px) 100vw, 50vw"
