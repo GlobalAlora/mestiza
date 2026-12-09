@@ -17,11 +17,6 @@ export const metadata: Metadata = buildMetadata({
   path: '/',
 });
 
-const PLACEHOLDER_VIDEO =
-  'https://videos.pexels.com/video-files/37296000/15798504_1920_1080_24fps.mp4';
-const PLACEHOLDER_IMAGE =
-  'https://images.pexels.com/photos/31025244/pexels-photo-31025244/free-photo-of-vast-vineyard-landscape-in-tunuyan-mendoza.jpeg?auto=compress&cs=tinysrgb&w=1920&q=80';
-
 export default async function HomePage() {
   const [wines, regionales, content] = await Promise.all([
     getFeaturedWines(3),
@@ -30,13 +25,9 @@ export default async function HomePage() {
   ]);
 
   const award = c(content, 'general.award', siteConfig.brand.award);
-  const obraBodyDefault = `Ganadora del ${award}. Flamenco, música árabe, folclore y tango fundidos en una propuesta única que da vida a esta colección de vinos de altura de Calingasta, San Juan.`;
-
-  const heroVideoUrl = c(content, 'home.hero_video_url', PLACEHOLDER_VIDEO);
-  const obraImageUrl = c(content, 'home.obra_image_url', PLACEHOLDER_IMAGE);
+  const obraBodyDefault = `"Soy Mestiza" es una superproducción teatral y musical ideada y protagonizada por Mariana Clemensó. La obra entrelaza una potente narrativa teatral con una propuesta de fusión que integra el folclore y tango argentino, el flamenco y la música árabe. Con más de 20 artistas y músicos en vivo, es el fenómeno definitivo de la temporada teatral.`;
+  const obraImageUrl = c(content, 'home.obra_image_url', '');
   const quote2 = c(content, 'home.quote2_text', '');
-
-  const hasHeroVideo = heroVideoUrl.startsWith('http');
   const hasObraImage = obraImageUrl.startsWith('http');
 
   return (
@@ -52,72 +43,74 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd()) }}
       />
 
-      {/* Hero */}
+      {/* Hero — foto Mariana + texto de la obra */}
       <section
-        className="relative flex min-h-[90svh] flex-col items-center justify-center overflow-hidden px-4 text-center"
+        className="grid min-h-[90svh] grid-cols-1 overflow-hidden lg:grid-cols-2"
         aria-labelledby="hero-heading"
       >
-        {hasHeroVideo && (
-          <>
-            <video
-              className="absolute inset-0 h-full w-full object-cover"
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="auto"
-              src={heroVideoUrl}
-              poster={PLACEHOLDER_IMAGE}
-              aria-hidden="true"
-            />
-            <div className="absolute inset-0 bg-black/50" />
-          </>
-        )}
+        {/* Foto */}
+        <div className="relative min-h-[55vw] lg:min-h-0">
+          <Image
+            src="/images/mariana/hero-reloj-alado.png"
+            alt="Mariana Clemensó — Soy Mestiza"
+            fill
+            className="object-cover object-top"
+            priority
+            sizes="(max-width: 1024px) 100vw, 50vw"
+          />
+        </div>
 
-        <div className="relative z-10">
-          <p
-            className={`animate-hero-in mb-4 font-serif text-sm italic [animation-delay:0s] ${
-              hasHeroVideo ? 'text-white/80' : 'text-muted'
-            }`}
-          >
-            {c(content, 'general.origin', siteConfig.brand.origin)}
+        {/* Texto */}
+        <div className="bg-surface flex flex-col justify-center px-8 py-16 lg:px-16 xl:px-20">
+          <p className="animate-hero-in text-muted mb-5 font-serif text-sm italic [animation-delay:0s]">
+            {c(content, 'home.hero_presenter', 'Mariana Clemensó presenta')}
           </p>
 
-          {/* Typographic hero — "Soy" whispers, "Mestiza" fills the frame */}
-          <h1 id="hero-heading" className="font-serif leading-none">
-            <span
-              className={`animate-hero-soy block text-[1.6rem] font-light tracking-[0.05em] italic [animation-delay:0.25s] md:text-[2.5rem] ${
-                hasHeroVideo ? 'text-white/85' : 'text-primary/80'
-              }`}
-            >
+          <h1
+            id="hero-heading"
+            className="animate-hero-soy font-serif leading-none [animation-delay:0.2s]"
+          >
+            <span className="text-primary/70 block text-[1.4rem] font-light tracking-[0.08em] italic md:text-[1.8rem]">
               Soy
             </span>
-            <span
-              className={`animate-hero-mestiza block text-[5.5rem] tracking-[-0.03em] [animation-delay:0.5s] md:text-[9rem] lg:text-[11.5rem] ${
-                hasHeroVideo ? 'text-white' : 'text-primary'
-              }`}
-            >
+            <span className="text-primary block text-[5rem] tracking-[-0.03em] md:text-[7rem] lg:text-[8rem]">
               Mestiza
             </span>
           </h1>
 
-          <p
-            className={`animate-hero-in mx-auto mt-7 max-w-xs text-center text-base leading-relaxed font-light tracking-wide [animation-delay:0.9s] md:max-w-sm md:text-lg ${
-              hasHeroVideo ? 'text-white/85' : 'text-muted'
-            }`}
-          >
-            {c(content, 'home.hero_tagline', siteConfig.tagline)}
+          <p className="animate-hero-in text-muted mt-1 mb-8 text-xs font-medium tracking-[0.35em] uppercase [animation-delay:0.4s]">
+            {c(content, 'home.hero_subtitle', 'Evolución')}
           </p>
-          <Link
-            href="/tienda"
-            className={`animate-hero-in mt-10 inline-block px-8 py-3 text-xs font-semibold tracking-[0.12em] uppercase transition-opacity [animation-delay:1.1s] hover:opacity-85 ${
-              hasHeroVideo
-                ? 'border border-white/70 text-white hover:bg-white/10'
-                : 'bg-primary text-surface'
-            }`}
-          >
-            {c(content, 'home.hero_cta', 'Ir a la tienda')}
-          </Link>
+
+          <p className="animate-hero-in text-muted mb-8 max-w-md text-base leading-relaxed [animation-delay:0.6s]">
+            {c(
+              content,
+              'home.hero_tagline',
+              'Una superproducción teatral y musical que fusiona folclore, tango, flamenco y música árabe. El fenómeno definitivo de la temporada.',
+            )}
+          </p>
+
+          {/* Badge de premios */}
+          <div className="animate-hero-in mb-10 self-start border border-current px-4 py-2 [animation-delay:0.8s]">
+            <p className="text-primary/80 font-serif text-xs italic">
+              {c(content, 'home.award_badge', `🏆 ${award}`)}
+            </p>
+          </div>
+
+          <div className="animate-hero-in flex flex-wrap gap-3 [animation-delay:1s]">
+            <Link
+              href="/tienda"
+              className="bg-primary text-surface inline-block px-8 py-3 text-xs font-semibold tracking-[0.12em] uppercase transition-opacity hover:opacity-85"
+            >
+              {c(content, 'home.hero_cta', 'Ver la tienda')}
+            </Link>
+            <Link
+              href="/historia"
+              className="border-primary text-primary hover:bg-primary/5 inline-block border px-8 py-3 text-xs font-semibold tracking-[0.12em] uppercase transition-all"
+            >
+              {c(content, 'home.hero_obra_cta', 'La obra')}
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -128,13 +121,13 @@ export default async function HomePage() {
             <div className="border-border mb-12 flex items-end justify-between border-b pb-6">
               <div>
                 <p className="text-muted font-serif text-sm italic">
-                  {c(content, 'home.featured_label', 'Nuestros vinos')}
+                  {c(content, 'home.featured_label', 'Desde San Juan, tierra de sol y tradición')}
                 </p>
                 <h2
                   id="featured-heading"
                   className="text-primary mt-1 font-serif text-3xl md:text-4xl"
                 >
-                  {c(content, 'home.featured_title', 'Colección')}
+                  {c(content, 'home.featured_title', 'Soy Mestiza Vinos')}
                 </h2>
               </div>
               <Link
@@ -288,9 +281,22 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Pilares */}
+      {/* Pilares / copy de vinos */}
       <section className="border-border border-t px-4 py-20">
         <div className="mx-auto max-w-5xl">
+          {/* Frase destacada */}
+          <Reveal className="mb-16 text-center">
+            <p className="text-primary font-serif text-2xl leading-relaxed italic md:text-3xl">
+              &ldquo;
+              {c(
+                content,
+                'home.vinos_frase',
+                'Soy Mestiza es encuentro. Es memoria, es presente. Lo nuevo que nace de cuando distintas historias se abrazan.',
+              )}
+              &rdquo;
+            </p>
+          </Reveal>
+
           <div className="grid grid-cols-1 gap-12 md:grid-cols-3 md:gap-8">
             <Reveal>
               <p className="text-primary font-serif text-6xl leading-none tracking-[-0.02em] md:text-7xl">
@@ -303,7 +309,7 @@ export default async function HomePage() {
                 {c(
                   content,
                   'home.pilar1_body',
-                  'Viñedos en la Precordillera de Calingasta, donde la altitud extrema concentra aromas, estructura y carácter único.',
+                  'Desde San Juan, tierra de sol, montaña y tradición vitivinícola, nace una colección que busca despertar los sentidos.',
                 )}
               </p>
             </Reveal>
@@ -319,23 +325,23 @@ export default async function HomePage() {
                 {c(
                   content,
                   'home.pilar2_body',
-                  'Flamenco, árabe, folclore y tango fundidos en una obra que da nombre e identidad a cada etiqueta.',
+                  'Flamenco, árabe, folclore y tango fundidos en la obra que da nombre e identidad a cada etiqueta.',
                 )}
               </p>
             </Reveal>
 
             <Reveal delay={240}>
               <p className="text-primary font-serif text-6xl leading-none tracking-[-0.02em] md:text-7xl">
-                {c(content, 'home.pilar3_stat', '1')}
+                {c(content, 'home.pilar3_stat', '20+')}
               </p>
               <p className="text-muted mt-3 font-serif text-sm italic">
-                {c(content, 'home.pilar3_title', 'región de autor')}
+                {c(content, 'home.pilar3_title', 'artistas en escena')}
               </p>
               <p className="text-muted mt-3 text-sm leading-relaxed">
                 {c(
                   content,
                   'home.pilar3_body',
-                  'Calingasta es uno de los pocos valles de altura de Argentina con condiciones únicas para vinos de autor.',
+                  'Detrás de cada botella hay una tierra que habla, una historia que contar y una emoción esperando ser descubierta.',
                 )}
               </p>
             </Reveal>
@@ -343,28 +349,33 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* La obra */}
+      {/* La obra — foto de premios + copy */}
       <section className="border-border border-t" aria-labelledby="obra-heading">
-        <div
-          className={`grid grid-cols-1 lg:min-h-[560px] ${hasObraImage ? 'lg:grid-cols-2' : ''}`}
-        >
-          {hasObraImage && (
-            <div className="relative min-h-[300px] overflow-hidden">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
+        <div className="grid grid-cols-1 lg:min-h-[560px] lg:grid-cols-2">
+          {/* Foto de Mariana con premios */}
+          <div className="relative min-h-[340px] overflow-hidden">
+            {hasObraImage ? (
+              // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={obraImageUrl}
-                alt="Viñedos de Calingasta, San Juan"
-                className="absolute inset-0 h-full w-full object-cover"
+                alt="Mariana Clemensó — Premios Carlos de Oro"
+                className="absolute inset-0 h-full w-full object-cover object-top"
                 loading="lazy"
               />
-            </div>
-          )}
-          <div
-            className={`bg-primary/5 flex flex-col justify-center px-8 py-16 lg:px-16 ${
-              hasObraImage ? '' : 'text-center'
-            }`}
-          >
-            <Reveal className={`${hasObraImage ? 'max-w-lg' : 'mx-auto max-w-prose text-center'}`}>
+            ) : (
+              <Image
+                src="/images/mariana/premios-trofeos.png"
+                alt="Mariana Clemensó — Premios Carlos de Oro"
+                fill
+                className="object-cover object-top"
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                loading="lazy"
+              />
+            )}
+          </div>
+
+          <div className="bg-primary/5 flex flex-col justify-center px-8 py-16 lg:px-16">
+            <Reveal className="max-w-lg">
               <p className="text-muted mb-4 font-serif text-sm italic">
                 {c(content, 'home.obra_label', 'La obra')}
               </p>
@@ -372,17 +383,82 @@ export default async function HomePage() {
                 id="obra-heading"
                 className="text-primary font-serif text-4xl leading-tight md:text-5xl"
               >
-                {c(content, 'home.obra_title', 'Como el vino, Soy Mestiza')}
+                {c(content, 'home.obra_title', 'Soy Mestiza — Evolución')}
               </h2>
               <p className="text-muted mt-6 text-base leading-[1.85]">
                 {c(content, 'home.obra_body', obraBodyDefault)}
               </p>
+
+              {/* Premios */}
+              <ul className="mt-6 space-y-1.5 text-sm">
+                {[
+                  c(content, 'home.obra_premio1', '🏆 Carlos de Oro 2026 — Villa Carlos Paz'),
+                  c(content, 'home.obra_premio2', '🥇 Mejor Show Musical 2025 y 2026'),
+                  c(content, 'home.obra_premio3', '⭐ Nominada al Martín Fierro Latino Miami 2026'),
+                  c(
+                    content,
+                    'home.obra_premio4',
+                    '📜 Interés Cultural — Legislatura de Córdoba y San Juan',
+                  ),
+                ].map((premio) => (
+                  <li key={premio} className="text-muted flex items-start gap-2">
+                    <span>{premio}</span>
+                  </li>
+                ))}
+              </ul>
+
               <Link
                 href="/historia"
                 className="text-primary mt-10 inline-block text-sm font-medium underline underline-offset-4 transition-opacity hover:opacity-70"
               >
-                {c(content, 'home.obra_cta', 'Conocé la historia')}
+                {c(content, 'home.obra_cta', 'Conocé la historia completa')}
               </Link>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* Mariana Clemensó — sección biográfica */}
+      <section className="border-border border-t px-4 py-20" aria-labelledby="mariana-heading">
+        <div className="mx-auto max-w-6xl">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:items-center">
+            <Reveal>
+              <p className="text-muted mb-4 font-serif text-sm italic">
+                {c(content, 'home.mariana_label', 'La artista')}
+              </p>
+              <h2
+                id="mariana-heading"
+                className="text-primary font-serif text-4xl leading-tight md:text-5xl"
+              >
+                {c(content, 'home.mariana_title', 'Mariana Clemensó')}
+              </h2>
+              <p className="text-muted mt-6 text-base leading-[1.85]">
+                {c(
+                  content,
+                  'home.mariana_body1',
+                  'Cantante oriunda de San Juan, creadora, autora y protagonista absoluta de "Soy Mestiza" y "Soy Mestiza Evolución". Con una carrera musical que comenzó desde su niñez y que la llevó a España donde vivió por más de 12 años recorriendo grandes escenarios. Lleva más de 80 teatros recorridos en giras por el país.',
+                )}
+              </p>
+              <p className="text-muted mt-4 text-base leading-[1.85]">
+                {c(
+                  content,
+                  'home.mariana_body2',
+                  'Con una versatilidad escénica y vocal única, Mariana ha convertido su historia personal de identidad en un profundo mensaje universal de superación, tendiendo puentes indestructibles entre generaciones y culturas.',
+                )}
+              </p>
+            </Reveal>
+
+            <Reveal delay={120}>
+              <div className="relative aspect-[3/4] overflow-hidden">
+                <Image
+                  src="/images/mariana/martin-fierro.png"
+                  alt="Mariana Clemensó en los Premios Martín Fierro Latino"
+                  fill
+                  className="object-cover object-top"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  loading="lazy"
+                />
+              </div>
             </Reveal>
           </div>
         </div>
@@ -395,7 +471,7 @@ export default async function HomePage() {
             id="prensa-heading"
             className="mb-14 font-serif text-sm tracking-widest text-white/70 uppercase"
           >
-            {c(content, 'home.prensa_label', 'Reconocimientos')}
+            {c(content, 'home.prensa_label', 'Premios y Reconocimientos')}
           </p>
 
           <span
@@ -411,12 +487,12 @@ export default async function HomePage() {
               {c(
                 content,
                 'home.quote1_text',
-                'Una propuesta que une el arte y la tierra. Vinos únicos de altura con alma argentina.',
+                'La fusión. Mestiza en tu paladar despierta nuevos sentidos.',
               )}
               &rdquo;
             </p>
             <footer className="mt-6 font-serif text-sm text-white/70 italic">
-              — {c(content, 'home.quote1_source', 'Revista de Vinos Argentina')}
+              — {c(content, 'home.quote1_source', 'Soy Mestiza Vinos')}
             </footer>
           </blockquote>
 
@@ -424,7 +500,7 @@ export default async function HomePage() {
 
           <div className="inline-block border border-white/40 px-8 py-3">
             <p className="font-serif text-sm text-white/80 italic">
-              {c(content, 'home.award_badge', award)}
+              {c(content, 'home.award_badge_text', award)}
             </p>
           </div>
 

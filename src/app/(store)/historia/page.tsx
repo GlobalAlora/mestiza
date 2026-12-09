@@ -16,15 +16,12 @@ export const metadata: Metadata = buildMetadata({
 export default async function HistoriaPage() {
   const content = await getContentMap();
   const award = c(content, 'general.award', siteConfig.brand.award);
-  const altitude = siteConfig.brand.altitudeMeters;
 
-  const openingDefault = `Soy Mestiza es un vino de altura nacido del encuentro entre el escenario y la tierra. Una obra teatral que obtuvo el ${award} se convirtió en inspiración para una colección de vinos únicos del Valle de Calingasta, San Juan.`;
-  const quoteDefault =
-    'Flamenco, música árabe, folclore y tango fundidos en una sola voz. Como el vino: mestiza, libre, de raíz profunda.';
-  const body1Default = `Los viñedos se ubican a más de ${altitude} metros sobre el nivel del mar en el Valle de Calingasta, uno de los valles vitivinícolas de mayor altitud de Argentina. El suelo pedregoso, el clima árido y la amplitud térmica dan lugar a vinos de personalidad marcada, con aromas intensos y taninos finos.`;
-  const body2Default =
-    'Cada botella de Soy Mestiza lleva consigo la identidad mestiza del proyecto: la mezcla de culturas, de suelos, de historias. Un vino que celebra el encuentro y la diversidad, igual que la obra que le da nombre.';
-  const regionDefault = `Valle de Calingasta, San Juan, Argentina. Más de ${altitude} msnm, suelos pedregosos y clima continental. Una de las zonas vitivinícolas de mayor altitud del país, con amplitudes térmicas que concentran aromas y preservan la acidez natural de la uva.`;
+  const openingDefault = `"Soy Mestiza" es una superproducción teatral y musical ideada y protagonizada por la artista Mariana Clemensó. La obra entrelaza una potente narrativa teatral con una propuesta de fusión que integra el folclore y tango argentino, el flamenco y la música árabe, inspirada en la propia historia de identidad de su creadora.`;
+  const quoteDefault = 'La fusión. Mestiza en tu paladar despierta nuevos sentidos.';
+  const body1Default = `Su propuesta integra interpretación vocal, actuación, danza, música y recursos visuales en una puesta concebida como una multiexperiencia sensorial, capaz de despertar en el público un sinnúmero de emociones. Con una puesta en escena de nivel internacional que congrega a más de 20 artistas y músicos en vivo, siendo el fenómeno definitivo de la temporada teatral.\n\nMariana Clemensó: cantante oriunda de San Juan, creadora, autora y protagonista absoluta de "Soy Mestiza" y "Soy Mestiza Evolución". Con una carrera musical que comenzó desde su niñez que la llevó a España donde vivió por más de 12 años recorriendo dicha tierra en distintos y grandes escenarios. Lleva recorrido con giras en el país más de 80 teatros.`;
+  const body2Default = `Y esa misma esencia que Mariana llevó al escenario a través de la música, la danza y la emoción, hoy encuentra una nueva forma de expresarse: el vino.\n\nDesde San Juan, tierra de sol, montaña y tradición vitivinícola, nace Soy Mestiza vinos — una colección que busca despertar los sentidos y convertir cada copa en una experiencia. Porque detrás de cada botella hay una tierra que habla, una historia que contar y una emoción esperando ser descubierta.`;
+  const regionDefault = `Premios y reconocimientos: Ganadora del ${award} de la temporada 2026 de Villa Carlos Paz, Mejor Show Musical 2025 y 2026, galardón "Grandes del Teatro", nominada al Martín Fierro Latino Miami 2026. Declarada de Interés Cultural por la Legislatura de la Provincia de Córdoba y el Consejo Deliberante de la ciudad de San Juan.`;
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-20">
@@ -54,7 +51,7 @@ export default async function HistoriaPage() {
 
         <div className="bg-primary/5 border-primary/15 my-8 border p-6">
           <p className="text-muted mb-2 font-serif text-sm italic">
-            {c(content, 'historia.region_label', 'La región')}
+            {c(content, 'historia.region_label', 'Premios y Reconocimientos')}
           </p>
           <p className="text-ink text-sm leading-relaxed">
             {c(content, 'historia.region_body', regionDefault)}

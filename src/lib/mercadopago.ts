@@ -35,6 +35,10 @@ export async function createMpPreference(input: MpPreferenceInput): Promise<MpPr
   const confirmUrl = `${siteUrl}/checkout/confirmacion?access_token=${input.accessToken}`;
   const failUrl = `${siteUrl}/checkout/fallido?access_token=${input.accessToken}`;
 
+  // notification_url requiere una URL pública — en localhost MP la rechaza
+  const isPublicUrl = siteUrl.startsWith('https://') && !siteUrl.includes('localhost');
+  const notificationUrl = isPublicUrl ? `${siteUrl}/api/mp/webhook` : undefined;
+
   try {
     const preference = new Preference(client);
     const result = await preference.create({
@@ -58,7 +62,7 @@ export async function createMpPreference(input: MpPreferenceInput): Promise<MpPr
           pending: confirmUrl,
         },
         auto_return: 'approved',
-        notification_url: `${siteUrl}/api/mp/webhook`,
+        ...(notificationUrl && { notification_url: notificationUrl }),
         external_reference: input.orderId,
         metadata: { access_token: input.accessToken },
       },
