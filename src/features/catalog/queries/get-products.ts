@@ -30,11 +30,12 @@ export async function getPublishedProducts(categoryId?: string): Promise<Product
 
 export async function getPublishedProductsPage(opts: {
   categoryId?: string;
+  categoryIds?: string[];
   page: number;
   pageSize: number;
 }): Promise<{ products: ProductCard[]; total: number }> {
   const supabase = await createClient();
-  const { categoryId, page, pageSize } = opts;
+  const { categoryId, categoryIds, page, pageSize } = opts;
 
   const from = (page - 1) * pageSize;
   const to = from + pageSize - 1;
@@ -46,7 +47,9 @@ export async function getPublishedProductsPage(opts: {
     .order('created_at', { ascending: false })
     .range(from, to);
 
-  if (categoryId) {
+  if (categoryIds && categoryIds.length > 0) {
+    query = query.in('category_id', categoryIds);
+  } else if (categoryId) {
     query = query.eq('category_id', categoryId);
   }
 

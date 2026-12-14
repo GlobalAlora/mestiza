@@ -1,76 +1,115 @@
 'use client';
 
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useCallback } from 'react';
 import type { Route } from 'next';
 import { ProductCard } from './product-card';
 import { Pagination } from './pagination';
 import type { ProductCard as ProductCardType } from '../types';
-import type { Category } from '../queries/get-categories';
+import { formatPrice } from '@/lib/utils';
+import { getMinPrice, isInStock } from '../utils/product-helpers';
 
-type CatalogCounts = {
-  total: number;
-  byCategory: Record<string, number>;
-};
+const PASESHOW_URL = 'https://paseshow.com.ar/eventos/soy-mestiza-carlos-paz-2027' as const;
+
+type ActiveTab = 'vinos' | 'otros';
 
 type Props = {
   products: ProductCardType[];
-  categories: Category[];
-  counts: CatalogCounts;
+  activeTab: ActiveTab;
+  vinosCount: number;
+  otrosCount: number;
   currentPage: number;
   totalPages: number;
-  activeCategory: Category | null;
 };
 
 export function CatalogShell({
   products,
-  categories,
-  counts,
+  activeTab,
+  vinosCount,
+  otrosCount,
   currentPage,
   totalPages,
-  activeCategory,
 }: Props) {
   const router = useRouter();
 
-  const selectTab = useCallback(
-    (slug: string | null) => {
-      const url = slug ? `/tienda?categoria=${slug}` : '/tienda';
-      router.replace(url as Route, { scroll: false });
-    },
-    [router],
-  );
-
   return (
     <>
-      {/* Tabs de filtro */}
-      {categories.length > 0 && (
-        <nav className="mb-12 flex flex-wrap gap-1.5" aria-label="Categorías">
-          <Tab
-            label="Todos"
-            count={counts.total}
-            active={!activeCategory}
-            onClick={() => selectTab(null)}
-          />
-          {categories.map((cat) => (
-            <Tab
-              key={cat.id}
-              label={cat.name}
-              count={counts.byCategory[cat.id] ?? 0}
-              active={activeCategory?.id === cat.id}
-              onClick={() => selectTab(cat.slug)}
-            />
-          ))}
-        </nav>
-      )}
+      {/* Tabs */}
+      <nav className="mb-12 flex flex-wrap gap-1.5" aria-label="Categorías">
+        {/* Obra → link externo */}
+        <a
+          href={PASESHOW_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="border-border text-ink hover:border-primary hover:text-primary flex items-center gap-2 border bg-transparent px-4 py-2 text-xs font-medium transition-colors"
+        >
+          Obra
+          <span className="text-muted text-[10px]">↗</span>
+        </a>
 
-      {/* Grid */}
+        {/* Vino */}
+        <button
+          type="button"
+          onClick={() => router.replace('/tienda?categoria=vinos' as Route, { scroll: false })}
+          aria-pressed={activeTab === 'vinos'}
+          className={`group flex items-center gap-2 border px-4 py-2 text-xs font-medium transition-all duration-200 ${
+            activeTab === 'vinos'
+              ? 'border-primary bg-primary text-surface'
+              : 'border-border text-ink hover:border-primary hover:text-primary bg-transparent'
+          }`}
+        >
+          Vino
+          <span
+            className={`inline-flex h-4 min-w-4 items-center justify-center px-1 text-[10px] font-medium tabular-nums transition-colors ${
+              activeTab === 'vinos'
+                ? 'bg-surface/20 text-surface'
+                : 'bg-primary/5 text-muted group-hover:bg-primary/10 group-hover:text-primary'
+            }`}
+          >
+            {vinosCount}
+          </span>
+        </button>
+
+        {/* Otros */}
+        {otrosCount > 0 && (
+          <button
+            type="button"
+            onClick={() => router.replace('/tienda?categoria=otros' as Route, { scroll: false })}
+            aria-pressed={activeTab === 'otros'}
+            className={`group flex items-center gap-2 border px-4 py-2 text-xs font-medium transition-all duration-200 ${
+              activeTab === 'otros'
+                ? 'border-primary bg-primary text-surface'
+                : 'border-border text-ink hover:border-primary hover:text-primary bg-transparent'
+            }`}
+          >
+            Otros
+            <span
+              className={`inline-flex h-4 min-w-4 items-center justify-center px-1 text-[10px] font-medium tabular-nums transition-colors ${
+                activeTab === 'otros'
+                  ? 'bg-surface/20 text-surface'
+                  : 'bg-primary/5 text-muted group-hover:bg-primary/10 group-hover:text-primary'
+              }`}
+            >
+              {otrosCount}
+            </span>
+          </button>
+        )}
+      </nav>
+
+      {/* Grid de vinos o lista de otros */}
       {products.length === 0 ? (
         <p className="text-muted py-24 text-center text-sm">
           No hay productos disponibles en esta categoría.
         </p>
+      ) : activeTab === 'otros' ? (
+        <div className="border-border divide-border divide-y border-t">
+          {products.map((product) => (
+            <ProductRow key={product.id} product={product} />
+          ))}
+        </div>
       ) : (
         <div
-          key={`${activeCategory?.slug ?? 'all'}-${currentPage}`}
+          key={`vinos-${currentPage}`}
           className="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3"
         >
           {products.map((product, i) => (
@@ -85,50 +124,42 @@ export function CatalogShell({
         </div>
       )}
 
-      {/* Paginación */}
       {totalPages > 1 && (
-        <Pagination
-          currentPage={currentPage}
-          totalPages={totalPages}
-          categorySlug={activeCategory?.slug}
-        />
+        <Pagination currentPage={currentPage} totalPages={totalPages} categorySlug={activeTab} />
       )}
     </>
   );
 }
 
-function Tab({
-  label,
-  count,
-  active,
-  onClick,
-}: {
-  label: string;
-  count: number;
-  active: boolean;
-  onClick: () => void;
-}) {
+function ProductRow({ product }: { product: ProductCardType }) {
+  const minPrice = getMinPrice(product.product_variants);
+  const inStock = isInStock(product.product_variants);
+  const multipleVariants = product.product_variants.length > 1;
+
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-pressed={active}
-      className={`group flex items-center gap-2 border px-4 py-2 text-xs font-medium transition-all duration-200 ${
-        active
-          ? 'border-primary bg-primary text-surface'
-          : 'border-border text-ink hover:border-primary hover:text-primary bg-transparent'
-      }`}
-    >
-      {label}
-      <span
-        className={`inline-flex h-4 min-w-4 items-center justify-center px-1 text-[10px] font-medium tabular-nums transition-colors ${
-          active
-            ? 'bg-surface/20 text-surface'
-            : 'group-hover:bg-primary/10 group-hover:text-primary bg-primary/5 text-muted'
-        }`}
-      >
-        {count}
-      </span>
-    </button>
+    <article className="flex items-center justify-between gap-4 py-4">
+      <div>
+        <Link href={`/producto/${product.slug}`} className="group">
+          <h2 className="text-ink group-hover:text-primary font-serif text-base leading-snug transition-colors">
+            {product.name}
+          </h2>
+        </Link>
+        {minPrice > 0 && (
+          <p className="text-muted mt-0.5 text-sm">
+            {multipleVariants ? 'Desde ' : ''}
+            <span className="text-ink font-medium">{formatPrice(minPrice)}</span>
+          </p>
+        )}
+      </div>
+      {inStock && (
+        <Link
+          href={`/producto/${product.slug}`}
+          className="text-primary border-primary hover:bg-primary hover:text-surface shrink-0 border px-3 py-1.5 text-xs font-medium tracking-wide uppercase transition-colors"
+          aria-label={`Comprar ${product.name}`}
+        >
+          Comprar
+        </Link>
+      )}
+    </article>
   );
 }

@@ -18,7 +18,7 @@ export default async function HistoriaPage() {
   const award = c(content, 'general.award', siteConfig.brand.award);
 
   const openingDefault = `"Soy Mestiza" es una superproducción teatral y musical ideada y protagonizada por la artista Mariana Clemensó. La obra entrelaza una potente narrativa teatral con una propuesta de fusión que integra el folclore y tango argentino, el flamenco y la música árabe, inspirada en la propia historia de identidad de su creadora.`;
-  const quoteDefault = 'La fusión. Mestiza en tu paladar despierta nuevos sentidos.';
+  const quoteDefault = '';
   const body1Default = `Su propuesta integra interpretación vocal, actuación, danza, música y recursos visuales en una puesta concebida como una multiexperiencia sensorial, capaz de despertar en el público un sinnúmero de emociones. Con una puesta en escena de nivel internacional que congrega a más de 20 artistas y músicos en vivo, siendo el fenómeno definitivo de la temporada teatral.\n\nMariana Clemensó: cantante oriunda de San Juan, creadora, autora y protagonista absoluta de "Soy Mestiza" y "Soy Mestiza Evolución". Con una carrera musical que comenzó desde su niñez que la llevó a España donde vivió por más de 12 años recorriendo dicha tierra en distintos y grandes escenarios. Lleva recorrido con giras en el país más de 80 teatros.`;
   const body2Default = `Y esa misma esencia que Mariana llevó al escenario a través de la música, la danza y la emoción, hoy encuentra una nueva forma de expresarse: el vino.\n\nDesde San Juan, tierra de sol, montaña y tradición vitivinícola, nace Soy Mestiza vinos — una colección que busca despertar los sentidos y convertir cada copa en una experiencia. Porque detrás de cada botella hay una tierra que habla, una historia que contar y una emoción esperando ser descubierta.`;
   const regionDefault = `Premios y reconocimientos: Ganadora del ${award} de la temporada 2026 de Villa Carlos Paz, Mejor Show Musical 2025 y 2026, galardón "Grandes del Teatro", nominada al Martín Fierro Latino Miami 2026. Declarada de Interés Cultural por la Legislatura de la Provincia de Córdoba y el Consejo Deliberante de la ciudad de San Juan.`;
@@ -39,11 +39,13 @@ export default async function HistoriaPage() {
           {c(content, 'historia.opening', openingDefault)}
         </p>
 
-        <div className="border-primary/30 my-10 border-l-2 pl-6">
-          <p className="text-primary/80 font-serif text-xl italic">
-            &ldquo;{c(content, 'historia.quote', quoteDefault)}&rdquo;
-          </p>
-        </div>
+        {c(content, 'historia.quote', quoteDefault) && (
+          <div className="border-primary/30 my-10 border-l-2 pl-6">
+            <p className="text-primary/80 font-serif text-xl italic">
+              &ldquo;{c(content, 'historia.quote', quoteDefault)}&rdquo;
+            </p>
+          </div>
+        )}
 
         <p>{c(content, 'historia.body1', body1Default)}</p>
 

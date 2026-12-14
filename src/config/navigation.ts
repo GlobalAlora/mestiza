@@ -1,7 +1,7 @@
 export const mainNav = [
   { href: '/', label: 'Inicio' },
-  { href: '/tienda', label: 'Tienda' },
   { href: '/historia', label: 'Historia' },
+  { href: '/tienda', label: 'Tienda' },
   { href: '/contacto', label: 'Contacto' },
 ] as const;
 

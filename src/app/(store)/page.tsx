@@ -24,7 +24,6 @@ export default async function HomePage() {
     getContentMap(),
   ]);
 
-  const award = c(content, 'general.award', siteConfig.brand.award);
   const obraBodyDefault = `"Soy Mestiza" es una superproducción teatral y musical ideada y protagonizada por Mariana Clemensó. La obra entrelaza una potente narrativa teatral con una propuesta de fusión que integra el folclore y tango argentino, el flamenco y la música árabe. Con más de 20 artistas y músicos en vivo, es el fenómeno definitivo de la temporada teatral.`;
   const obraImageUrl = c(content, 'home.obra_image_url', '');
   const quote2 = c(content, 'home.quote2_text', '');
@@ -540,59 +539,71 @@ export default async function HomePage() {
       </section>
 
       {/* Reconocimientos */}
-      <section className="bg-primary px-4 py-24 text-center" aria-labelledby="prensa-heading">
-        <Reveal className="mx-auto max-w-2xl">
-          <p
-            id="prensa-heading"
-            className="mb-14 font-serif text-sm tracking-widest text-white/70 uppercase"
-          >
-            {c(content, 'home.prensa_label', 'Premios y Reconocimientos')}
-          </p>
-
-          <span
-            className="-mb-8 block font-serif text-9xl leading-none text-white/[0.07] select-none"
-            aria-hidden="true"
-          >
-            &ldquo;
-          </span>
-
-          <blockquote>
-            <p className="font-serif text-2xl leading-relaxed text-white/90 italic md:text-3xl">
-              &ldquo;
-              {c(
-                content,
-                'home.quote1_text',
-                'La fusión. Mestiza en tu paladar despierta nuevos sentidos.',
-              )}
-              &rdquo;
+      <section className="bg-primary px-4 py-24" aria-labelledby="prensa-heading">
+        <div className="mx-auto max-w-4xl">
+          <Reveal>
+            <p
+              id="prensa-heading"
+              className="mb-14 text-center font-serif text-sm tracking-widest text-white/60 uppercase"
+            >
+              {c(content, 'home.prensa_label', 'Premios y Reconocimientos')}
             </p>
-            <footer className="mt-6 font-serif text-sm text-white/70 italic">
-              — {c(content, 'home.quote1_source', 'Soy Mestiza Vinos')}
-            </footer>
-          </blockquote>
+          </Reveal>
 
-          <div className="mx-auto my-12 w-8 border-t border-white/30" />
-
-          <div className="inline-block border border-white/40 px-8 py-3">
-            <p className="font-serif text-sm text-white/80 italic">
-              {c(content, 'home.award_badge_text', award)}
-            </p>
+          <div className="grid grid-cols-1 gap-px bg-white/10 sm:grid-cols-2">
+            {(
+              [
+                {
+                  year: c(content, 'home.award1_year', '2026'),
+                  title: c(content, 'home.award1_title', 'Carlos de Oro'),
+                  detail: c(content, 'home.award1_detail', 'Villa Carlos Paz'),
+                },
+                {
+                  year: c(content, 'home.award2_year', '2025 · 2026'),
+                  title: c(content, 'home.award2_title', 'Mejor Show Musical'),
+                  detail: c(content, 'home.award2_detail', ''),
+                },
+                {
+                  year: c(content, 'home.award3_year', '2026'),
+                  title: c(content, 'home.award3_title', 'Nominación Martín Fierro Latino'),
+                  detail: c(content, 'home.award3_detail', 'Miami'),
+                },
+                {
+                  year: c(content, 'home.award4_year', '2024 · 2025'),
+                  title: c(content, 'home.award4_title', 'Interés Cultural'),
+                  detail: c(content, 'home.award4_detail', 'Córdoba y San Juan'),
+                },
+              ] as { year: string; title: string; detail: string }[]
+            ).map((a, i) => (
+              <Reveal key={a.title} delay={i * 80}>
+                <div className="bg-primary p-8">
+                  <p className="mb-2 font-serif text-xs tracking-widest text-amber-400/60">
+                    {a.year}
+                  </p>
+                  <p className="font-serif text-lg leading-tight text-white">{a.title}</p>
+                  {a.detail && (
+                    <p className="mt-1 text-xs tracking-wide text-white/50 uppercase">{a.detail}</p>
+                  )}
+                </div>
+              </Reveal>
+            ))}
           </div>
 
           {quote2 && (
-            <>
-              <div className="mx-auto my-12 w-8 border-t border-white/20" />
-              <blockquote>
-                <p className="font-serif text-xl leading-relaxed text-white/90 italic md:text-2xl">
-                  &ldquo;{quote2}&rdquo;
-                </p>
-                <footer className="mt-6 font-serif text-sm text-white/70 italic">
-                  — {c(content, 'home.quote2_source', '')}
-                </footer>
-              </blockquote>
-            </>
+            <Reveal delay={400}>
+              <div className="mt-16 text-center">
+                <blockquote>
+                  <p className="font-serif text-xl leading-relaxed text-white/90 italic md:text-2xl">
+                    &ldquo;{quote2}&rdquo;
+                  </p>
+                  <footer className="mt-6 font-serif text-sm text-white/70 italic">
+                    — {c(content, 'home.quote2_source', '')}
+                  </footer>
+                </blockquote>
+              </div>
+            </Reveal>
           )}
-        </Reveal>
+        </div>
       </section>
     </>
   );

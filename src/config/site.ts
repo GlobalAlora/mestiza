@@ -5,7 +5,12 @@ export const siteConfig = {
     'Vinos de altura de Calingasta, San Juan. Nacidos del universo flamenco, árabe y folclórico de la obra ganadora del Carlos de Oro "Como el vino, Soy Mestiza".',
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://soymestiza.com.ar',
   social: {
-    instagram: 'https://instagram.com/soymestiza',
+    instagram: 'https://instagram.com/mestizaobra.oficial',
+    instagramObra: 'https://instagram.com/mestizaobra.oficial',
+    instagramVinos: 'https://instagram.com/vinos.soymestiza',
+    instagramMariana: 'https://instagram.com/marianaclemensooficial',
+    facebook: '',
+    youtube: '',
   },
   contact: {
     email: 'hola@soymestiza.com.ar',
