@@ -15,21 +15,19 @@ export const revalidate = 3600;
 const PAGE_SIZE = 12;
 
 const WINE_PREFIXES = ['vino', 'espumante', 'caja'];
-const OBRA_SLUG = 'la-obra';
 
 export const metadata: Metadata = buildMetadata({
   title: `Tienda | ${siteConfig.name}`,
-  description:
-    'Explorá nuestra colección de vinos y productos regionales del Valle de Calingasta, San Juan.',
+  description: 'Explorá nuestra colección de vinos y espumantes del Valle de Calingasta, San Juan.',
   path: '/tienda',
 });
 
 type Props = {
-  searchParams: Promise<{ categoria?: string; pagina?: string }>;
+  searchParams: Promise<{ pagina?: string }>;
 };
 
 export default async function TiendaPage({ searchParams }: Props) {
-  const { categoria, pagina } = await searchParams;
+  const { pagina } = await searchParams;
   const page = Math.max(1, parseInt(pagina ?? '1', 10) || 1);
 
   const [allCategories, content] = await Promise.all([getCategories(), getContentMap()]);
@@ -37,19 +35,11 @@ export default async function TiendaPage({ searchParams }: Props) {
   const wineCategories = allCategories.filter((cat) =>
     WINE_PREFIXES.some((p) => cat.slug.startsWith(p)),
   );
-  const otrosCategories = allCategories.filter(
-    (cat) => !WINE_PREFIXES.some((p) => cat.slug.startsWith(p)) && cat.slug !== OBRA_SLUG,
-  );
-
   const wineCategoryIds = wineCategories.map((c) => c.id);
-  const otrosCategoryIds = otrosCategories.map((c) => c.id);
-
-  const activeTab: 'vinos' | 'otros' = categoria === 'otros' ? 'otros' : 'vinos';
-  const activeCategoryIds = activeTab === 'otros' ? otrosCategoryIds : wineCategoryIds;
 
   const [{ products, total }, counts] = await Promise.all([
     getPublishedProductsPage({
-      categoryIds: activeCategoryIds.length > 0 ? activeCategoryIds : undefined,
+      categoryIds: wineCategoryIds.length > 0 ? wineCategoryIds : undefined,
       page,
       pageSize: PAGE_SIZE,
     }),
@@ -57,8 +47,6 @@ export default async function TiendaPage({ searchParams }: Props) {
   ]);
 
   const vinosCount = wineCategoryIds.reduce((sum, id) => sum + (counts.byCategory[id] ?? 0), 0);
-  const otrosCount = otrosCategoryIds.reduce((sum, id) => sum + (counts.byCategory[id] ?? 0), 0);
-
   const totalPages = Math.ceil(total / PAGE_SIZE);
 
   return (
@@ -73,9 +61,7 @@ export default async function TiendaPage({ searchParams }: Props) {
       <Suspense>
         <CatalogShell
           products={products}
-          activeTab={activeTab}
           vinosCount={vinosCount}
-          otrosCount={otrosCount}
           currentPage={page}
           totalPages={totalPages}
         />
