@@ -141,32 +141,40 @@ export default async function ContactoPage() {
           ))}
         </div>
 
-        {(facebookUrl || youtubeUrl) && (
-          <div className="mt-5 flex justify-center gap-6">
-            {facebookUrl && (
-              <a
-                href={facebookUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted hover:text-primary inline-flex items-center gap-2 text-sm transition-colors"
-              >
-                <FacebookIcon />
-                Facebook
-              </a>
-            )}
-            {youtubeUrl && (
-              <a
-                href={youtubeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted hover:text-primary inline-flex items-center gap-2 text-sm transition-colors"
-              >
-                <YouTubeIcon />
-                YouTube
-              </a>
-            )}
-          </div>
-        )}
+        <div className="mt-5 flex justify-center gap-6">
+          {facebookUrl ? (
+            <a
+              href={facebookUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted hover:text-primary inline-flex items-center gap-2 text-sm transition-colors"
+            >
+              <FacebookIcon />
+              Facebook
+            </a>
+          ) : (
+            <span className="text-muted inline-flex items-center gap-2 text-sm">
+              <FacebookIcon />
+              Facebook
+            </span>
+          )}
+          {youtubeUrl ? (
+            <a
+              href={youtubeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted hover:text-primary inline-flex items-center gap-2 text-sm transition-colors"
+            >
+              <YouTubeIcon />
+              YouTube
+            </a>
+          ) : (
+            <span className="text-muted inline-flex items-center gap-2 text-sm">
+              <YouTubeIcon />
+              YouTube
+            </span>
+          )}
+        </div>
       </div>
     </div>
   );

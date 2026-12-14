@@ -27,7 +27,7 @@ export default async function HomePage() {
   const obraBodyDefault = `"Soy Mestiza" es una superproducción teatral y musical ideada y protagonizada por Mariana Clemensó. La obra entrelaza una potente narrativa teatral con una propuesta de fusión que integra el folclore y tango argentino, el flamenco y la música árabe. Con más de 20 artistas y músicos en vivo, es el fenómeno definitivo de la temporada teatral.`;
   const obraImageUrl = c(content, 'home.obra_image_url', '');
   const quote2 = c(content, 'home.quote2_text', '');
-  const videoUrl = c(content, 'home.video_url', '/videos/soy-mestiza-presentacion.mp4');
+  const videoUrl = c(content, 'home.video_url', '/videos/soy-mestiza-presentacion-h264.mp4');
   const hasObraImage = obraImageUrl.startsWith('http');
 
   return (
@@ -588,6 +588,22 @@ export default async function HomePage() {
               </Reveal>
             ))}
           </div>
+
+          {/* Certificado Martín Fierro — se activa cuando el admin sube la imagen */}
+          {c(content, 'home.certificate_image_url', '') && (
+            <Reveal delay={300}>
+              <div className="mt-14 flex flex-col items-center gap-4">
+                <p className="font-serif text-xs tracking-widest text-white/50 uppercase">
+                  {c(content, 'home.certificate_label', 'Certificado de Nominación')}
+                </p>
+                <img
+                  src={c(content, 'home.certificate_image_url', '')}
+                  alt="Certificado nominación Martín Fierro Latino Miami 2026"
+                  className="max-w-xs rounded shadow-lg sm:max-w-sm"
+                />
+              </div>
+            </Reveal>
+          )}
 
           {quote2 && (
             <Reveal delay={400}>
