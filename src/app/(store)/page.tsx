@@ -28,6 +28,11 @@ export default async function HomePage() {
   const obraImageUrl = c(content, 'home.obra_image_url', '');
   const quote2 = c(content, 'home.quote2_text', '');
   const videoUrl = c(content, 'home.video_url', '/videos/soy-mestiza-presentacion-h264.mp4');
+  const certificateSrc = c(
+    content,
+    'home.certificate_image_url',
+    '/images/mariana/certificado-nominacion-martin-fierro-latino.png',
+  );
   const hasObraImage = obraImageUrl.startsWith('http');
 
   return (
@@ -576,7 +581,7 @@ export default async function HomePage() {
               ] as { year: string; title: string; detail: string }[]
             ).map((a, i) => (
               <Reveal key={a.title} delay={i * 80}>
-                <div className="bg-primary p-8">
+                <div className="bg-primary h-full p-8">
                   <p className="mb-2 font-serif text-xs tracking-widest text-amber-400/60">
                     {a.year}
                   </p>
@@ -589,21 +594,28 @@ export default async function HomePage() {
             ))}
           </div>
 
-          {/* Certificado Martín Fierro — se activa cuando el admin sube la imagen */}
-          {c(content, 'home.certificate_image_url', '') && (
-            <Reveal delay={300}>
-              <div className="mt-14 flex flex-col items-center gap-4">
-                <p className="font-serif text-xs tracking-widest text-white/50 uppercase">
-                  {c(content, 'home.certificate_label', 'Certificado de Nominación')}
-                </p>
-                <img
-                  src={c(content, 'home.certificate_image_url', '')}
-                  alt="Certificado nominación Martín Fierro Latino Miami 2026"
-                  className="max-w-xs rounded shadow-lg sm:max-w-sm"
+          <Reveal delay={300}>
+            <figure className="mt-14 flex flex-col items-center gap-5">
+              <figcaption className="font-serif text-xs tracking-widest text-white/50 uppercase">
+                {c(content, 'home.certificate_label', 'Certificado de Nominación')}
+              </figcaption>
+              <a
+                href={certificateSrc}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block w-full max-w-2xl"
+              >
+                <Image
+                  src={certificateSrc}
+                  alt="Certificado de nominación a los Premios Martín Fierro Latino Miami 2026: Mariana Clemensó, Soy Mestiza, categoría Actuación en Teatro, Comedia y Musical"
+                  width={1600}
+                  height={1236}
+                  sizes="(max-width: 768px) calc(100vw - 2rem), 672px"
+                  className="h-auto w-full shadow-2xl"
                 />
-              </div>
-            </Reveal>
-          )}
+              </a>
+            </figure>
+          </Reveal>
 
           {quote2 && (
             <Reveal delay={400}>

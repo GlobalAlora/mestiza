@@ -91,8 +91,18 @@ export default async function ContactoPage() {
     },
   ];
 
-  const facebookUrl = c(content, 'contacto.facebook_url', siteConfig.social.facebook);
-  const youtubeUrl = c(content, 'contacto.youtube_url', siteConfig.social.youtube);
+  const otherNetworks = [
+    {
+      href: c(content, 'contacto.facebook_url', siteConfig.social.facebook),
+      label: 'Facebook',
+      Icon: FacebookIcon,
+    },
+    {
+      href: c(content, 'contacto.youtube_url', siteConfig.social.youtube),
+      label: 'YouTube',
+      Icon: YouTubeIcon,
+    },
+  ];
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-20">
@@ -142,38 +152,18 @@ export default async function ContactoPage() {
         </div>
 
         <div className="mt-5 flex justify-center gap-6">
-          {facebookUrl ? (
+          {otherNetworks.map(({ href, label, Icon }) => (
             <a
-              href={facebookUrl}
+              key={label}
+              href={href}
               target="_blank"
               rel="noopener noreferrer"
               className="text-muted hover:text-primary inline-flex items-center gap-2 text-sm transition-colors"
             >
-              <FacebookIcon />
-              Facebook
+              <Icon />
+              {label}
             </a>
-          ) : (
-            <span className="text-muted inline-flex items-center gap-2 text-sm">
-              <FacebookIcon />
-              Facebook
-            </span>
-          )}
-          {youtubeUrl ? (
-            <a
-              href={youtubeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted hover:text-primary inline-flex items-center gap-2 text-sm transition-colors"
-            >
-              <YouTubeIcon />
-              YouTube
-            </a>
-          ) : (
-            <span className="text-muted inline-flex items-center gap-2 text-sm">
-              <YouTubeIcon />
-              YouTube
-            </span>
-          )}
+          ))}
         </div>
       </div>
     </div>

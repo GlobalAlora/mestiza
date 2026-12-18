@@ -9,8 +9,8 @@ export const siteConfig = {
     instagramObra: 'https://instagram.com/mestizaobra.oficial',
     instagramVinos: 'https://instagram.com/vinos.soymestiza',
     instagramMariana: 'https://instagram.com/marianaclemensooficial',
-    facebook: '',
-    youtube: '',
+    facebook: 'https://www.facebook.com/share/1CafHyQR7F/',
+    youtube: 'https://www.youtube.com/channel/UC_OBNE300BhaCwA_DkKxUlQ',
   },
   contact: {
     email: 'hola@soymestiza.com.ar',
